@@ -1,0 +1,1558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#FFFFFF">
+<title>Jordan Reyes | Facebook</title>
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    -webkit-tap-highlight-color:transparent;
+}
+:root{
+    --fb:#1877F2;
+    --bg:#F0F2F5;
+    --card:#fff;
+    --sep:#E4E6EB;
+    --label:#050505;
+    --label2:#65676B;
+    --label3:#8A8D91;
+    --fill:#F0F2F5;
+    --red:#FA383E;
+    --nav:52px;
+    --tab:56px;
+    --max:680px;
+    --sab:env(safe-area-inset-bottom);
+}
+html{height:100%}
+body{
+    min-height:100%;
+    background:#E7EAEE;
+    color:var(--label);
+    font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    font-size:16px;
+    line-height:1.35;
+    -webkit-font-smoothing:antialiased;
+}
+a{
+    text-decoration:none;
+    color:inherit;
+}
+button,input,textarea{
+    font-family:inherit;
+}
+img{
+    display:block;
+    max-width:100%;
+}
+.sprite{
+    position:absolute;
+    width:0;
+    height:0;
+    overflow:hidden;
+}
+.ico{
+    width:24px;
+    height:24px;
+    fill:currentColor;
+    flex:none;
+}
+.ico-18{width:18px;height:18px}
+.ico-14{width:14px;height:14px}
+.spacer{flex:1}
+.app{
+    max-width:var(--max);
+    margin:0 auto;
+    background:var(--bg);
+    min-height:100vh;
+    position:relative;
+}
+/* NAVIGATION */
+.navbar{
+    position:sticky;
+    top:0;
+    z-index:300;
+    background:rgba(255,255,255,.97);
+    border-bottom:1px solid var(--sep);
+}
+.navbar-inner{
+    height:var(--nav);
+    display:flex;
+    align-items:center;
+    gap:8px;
+    padding:0 12px;
+}
+.navlink{
+    width:40px;
+    height:40px;
+    border-radius:50%;
+    background:var(--fill);
+    display:grid;
+    place-items:center;
+    color:var(--label);
+    flex:none;
+}
+.navbar .title{
+    position:absolute;
+    left:50%;
+    transform:translateX(-50%);
+    font-size:17px;
+    font-weight:700;
+    max-width:55%;
+    overflow:hidden;
+    text-overflow:ellipsis;
+    white-space:nowrap;
+}
+.navbar .spacer{flex:1}
+.badge{
+    position:absolute;
+    top:-4px;
+    right:-5px;
+    min-width:21px;
+    height:21px;
+    padding:0 5px;
+    border-radius:12px;
+    background:var(--red);
+    color:#fff;
+    border:2px solid #fff;
+    font-size:10px;
+    font-weight:700;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    white-space:nowrap;
+}
+.nav-icon{
+    width:40px;
+    height:40px;
+    border:0;
+    border-radius:50%;
+    background:var(--fill);
+    color:var(--label);
+    display:grid;
+    place-items:center;
+    position:relative;
+    flex:none;
+}
+/* PAGE */
+.scroll{
+    padding-bottom:calc(var(--tab) + 24px + var(--sab));
+}
+.section-gap{
+    height:8px;
+    background:var(--bg);
+}
+/* COVER */
+.cover{
+    height:220px;
+    background-image:url('https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=1200');
+    background-size:cover;
+    background-position:center;
+    background-color:#d8dadf;
+    position:relative;
+}
+.cover::after{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:linear-gradient(transparent 65%,rgba(0,0,0,.12));
+}
+.cover .edit-cover{
+    position:absolute;
+    right:12px;
+    bottom:12px;
+    z-index:2;
+    background:rgba(255,255,255,.95);
+    border:0;
+    border-radius:8px;
+    padding:8px 12px;
+    font-weight:600;
+    font-size:13px;
+    display:flex;
+    align-items:center;
+    gap:6px;
+    cursor:pointer;
+    color:var(--label);
+}
+/* PROFILE HEADER */
+.phead{
+    background:var(--card);
+    padding:0 16px;
+    margin-bottom:8px;
+}
+.avatar-row{
+    display:flex;
+    align-items:flex-end;
+    justify-content:space-between;
+    margin-top:-48px;
+    position:relative;
+    z-index:3;
+}
+.pavatar-wrap{
+    position:relative;
+}
+.pavatar{
+    width:120px;
+    height:120px;
+    border-radius:50%;
+    border:4px solid #fff;
+    background-image:url('https://randomuser.me/api/portraits/men/32.jpg');
+    background-size:cover;
+    background-position:center;
+    background-color:#ddd;
+}
+.pavatar-wrap .cam{
+    position:absolute;
+    right:2px;
+    bottom:5px;
+    width:34px;
+    height:34px;
+    border-radius:50%;
+    background:var(--fill);
+    border:2px solid #fff;
+    display:grid;
+    place-items:center;
+    cursor:pointer;
+}
+.pname{
+    font-size:25px;
+    font-weight:800;
+    letter-spacing:-.6px;
+    margin-top:8px;
+}
+.pbio{
+    font-size:14px;
+    margin-top:5px;
+    line-height:1.45;
+}
+.pfriends{
+    font-size:14px;
+    color:var(--label2);
+    margin-top:5px;
+    font-weight:600;
+}
+.mutual-avatars{
+    display:flex;
+    align-items:center;
+    margin-top:8px;
+}
+.mutual-avatars img{
+    width:25px;
+    height:25px;
+    border-radius:50%;
+    border:2px solid #fff;
+    object-fit:cover;
+    margin-right:-7px;
+}
+.mutual-avatars span{
+    font-size:12px;
+    color:var(--label2);
+    margin-left:13px;
+}
+.pbtns{
+    display:flex;
+    gap:8px;
+    margin:14px 0 12px;
+}
+.btn{
+    border:0;
+    border-radius:8px;
+    height:38px;
+    font-size:15px;
+    font-weight:600;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:7px;
+    cursor:pointer;
+    padding:0 12px;
+}
+.pbtns .btn{
+    flex:1;
+}
+.btn.primary{
+    background:var(--fb);
+    color:#fff;
+}
+.btn.secondary{
+    background:#E4E6EB;
+    color:var(--label);
+}
+/* PROFILE SEGMENTS */
+.segmented{
+    display:flex;
+    border-top:1px solid var(--sep);
+    margin:0 -16px;
+    padding:0 7px;
+    overflow-x:auto;
+    scrollbar-width:none;
+}
+.segmented::-webkit-scrollbar{display:none}
+.segmented button{
+    flex:1;
+    min-width:65px;
+    text-align:center;
+    padding:13px 7px;
+    font-size:14px;
+    font-weight:700;
+    color:var(--label2);
+    border:0;
+    border-bottom:3px solid transparent;
+    background:none;
+    white-space:nowrap;
+    cursor:pointer;
+}
+.segmented button.active{
+    color:var(--fb);
+    border-bottom-color:var(--fb);
+}
+/* GROUP CARDS */
+.group{
+    background:var(--card);
+    padding:0 16px;
+    margin-bottom:8px;
+}
+.group h3{
+    font-size:19px;
+    font-weight:800;
+    letter-spacing:-.4px;
+    padding:14px 0 10px;
+}
+.group .row{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    padding:11px 0;
+    font-size:15px;
+}
+.group .row .ico{
+    color:var(--label2);
+    width:21px;
+    height:21px;
+}
+.group .row+.row{
+    border-top:1px solid var(--sep);
+}
+.group .row.action{
+    color:var(--fb);
+    cursor:pointer;
+}
+.edit-details{
+    width:100%;
+    height:38px;
+    border:0;
+    border-radius:7px;
+    background:var(--fill);
+    font-size:14px;
+    font-weight:600;
+    margin:10px 0 14px;
+    cursor:pointer;
+}
+/* PHOTOS */
+.photos{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:3px;
+    padding-bottom:14px;
+}
+.photos img{
+    width:100%;
+    aspect-ratio:1;
+    object-fit:cover;
+    border-radius:3px;
+    cursor:pointer;
+}
+.photos-more{
+    display:block;
+    text-align:center;
+    padding:11px;
+    background:var(--fill);
+    color:var(--fb);
+    border-radius:7px;
+    font-size:14px;
+    font-weight:600;
+    margin-bottom:14px;
+}
+/* FRIENDS */
+.friend-grid{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:12px 8px;
+    padding-bottom:14px;
+}
+.friend-card{
+    min-width:0;
+}
+.friend-card img{
+    width:100%;
+    aspect-ratio:1;
+    object-fit:cover;
+    border-radius:8px;
+}
+.friend-card b{
+    display:block;
+    font-size:14px;
+    margin-top:5px;
+}
+/* POSTS */
+.post{
+    background:var(--card);
+    padding-top:12px;
+}
+.post-h{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    padding:0 12px;
+}
+.post-h .av{
+    width:42px;
+    height:42px;
+    border-radius:50%;
+    background-size:cover;
+    background-position:center;
+    background-color:#ddd;
+    flex:none;
+}
+.post-h .who{
+    flex:1;
+    min-width:0;
+    line-height:1.25;
+}
+.post-h .who b{
+    font-size:16px;
+    font-weight:600;
+}
+.post-h .meta{
+    font-size:13px;
+    color:var(--label2);
+    display:flex;
+    align-items:center;
+    gap:4px;
+}
+.post-h .more{
+    color:var(--label2);
+    padding:5px;
+    background:none;
+    border:0;
+    cursor:pointer;
+}
+.post-body{
+    padding:10px 12px 0;
+    font-size:16px;
+    line-height:1.37;
+}
+.post-img{
+    width:100%;
+    max-height:520px;
+    object-fit:cover;
+    background:#eee;
+    margin-top:10px;
+    cursor:pointer;
+}
+.counts{
+    display:flex;
+    align-items:center;
+    gap:6px;
+    padding:9px 12px;
+    color:var(--label2);
+    font-size:14px;
+}
+.reacts{display:flex}
+.reacts span{
+    width:18px;
+    height:18px;
+    border-radius:50%;
+    display:grid;
+    place-items:center;
+    color:#fff;
+    font-size:10px;
+    border:2px solid #fff;
+    margin-right:-5px;
+}
+.reacts .b{background:var(--fb)}
+.reacts .h{background:#F33E58}
+.actions{
+    display:flex;
+    margin:0 12px;
+    border-top:1px solid var(--sep);
+}
+.actions button{
+    flex:1;
+    height:44px;
+    border:0;
+    background:none;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:7px;
+    color:var(--label2);
+    font-size:15px;
+    font-weight:600;
+    cursor:pointer;
+}
+.actions button.liked{color:var(--fb)}
+.actions button:active{opacity:.5}
+.comments{
+    padding:0 12px 12px;
+    display:none;
+}
+.comments.open{display:block}
+.comment{
+    display:flex;
+    gap:8px;
+    margin-bottom:8px;
+}
+.comment .av{
+    width:32px;
+    height:32px;
+    border-radius:50%;
+    background-size:cover;
+    background-position:center;
+    background-color:#ddd;
+    flex:none;
+}
+.comment .bub{
+    background:var(--fill);
+    border-radius:16px;
+    padding:7px 12px;
+    font-size:14px;
+}
+.comment .bub b{
+    display:block;
+    font-size:13px;
+    font-weight:600;
+}
+.comment-form{
+    display:flex;
+    gap:8px;
+    align-items:center;
+    margin-top:4px;
+}
+.comment-form .av{
+    width:32px;
+    height:32px;
+    border-radius:50%;
+    background-size:cover;
+    background-position:center;
+    flex:none;
+    background-color:#ddd;
+}
+.comment-form input{
+    flex:1;
+    height:36px;
+    border:1px solid var(--sep);
+    border-radius:20px;
+    background:var(--card);
+    padding:0 12px;
+    font-size:14px;
+    outline:none;
+    min-width:0;
+}
+/* PROFILE CONTENT SECTIONS */
+.profile-section{
+    display:none;
+}
+.profile-section.active{
+    display:block;
+}
+/* EDIT PROFILE SHEET */
+.scrim{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.48);
+    z-index:500;
+    opacity:0;
+    pointer-events:none;
+    transition:opacity .2s;
+}
+.scrim.open{
+    opacity:1;
+    pointer-events:auto;
+}
+.sheet{
+    position:fixed;
+    left:50%;
+    transform:translate(-50%,100%);
+    bottom:0;
+    width:100%;
+    max-width:var(--max);
+    z-index:510;
+    background:var(--bg);
+    border-radius:14px 14px 0 0;
+    transition:transform .28s cubic-bezier(.32,.72,0,1);
+    max-height:90vh;
+    overflow:auto;
+    padding-bottom:calc(20px + var(--sab));
+}
+.sheet.open{
+    transform:translate(-50%,0);
+}
+.grabber{
+    width:36px;
+    height:5px;
+    border-radius:3px;
+    background:#C6C6C8;
+    margin:8px auto 4px;
+}
+.sheet-h{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:7px 16px 13px;
+    border-bottom:1px solid var(--sep);
+}
+.sheet-h b{
+    font-size:17px;
+    font-weight:700;
+}
+.sheet-h button{
+    background:none;
+    border:0;
+    color:var(--fb);
+    font-size:16px;
+    font-weight:600;
+    cursor:pointer;
+}
+.sheet-body{
+    padding:15px 16px;
+}
+.sheet-body h4{
+    font-size:16px;
+    margin:15px 0 8px;
+}
+.edit-input{
+    width:100%;
+    border:1px solid var(--sep);
+    background:#fff;
+    border-radius:9px;
+    padding:12px;
+    font-size:15px;
+    margin-bottom:10px;
+    outline:none;
+}
+.edit-input:focus{
+    border-color:var(--fb);
+}
+textarea.edit-input{
+    resize:vertical;
+    min-height:80px;
+}
+.filebtn{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:13px 14px;
+    font-size:15px;
+    background:var(--card);
+    border-radius:9px;
+    cursor:pointer;
+    margin-bottom:8px;
+}
+.filebtn input{display:none}
+.filebtn span{
+    color:var(--fb);
+    font-weight:600;
+}
+.save-profile{
+    width:100%;
+    height:44px;
+    border:0;
+    border-radius:9px;
+    background:var(--fb);
+    color:#fff;
+    font-size:16px;
+    font-weight:700;
+    cursor:pointer;
+    margin-top:12px;
+}
+/* PHOTO VIEWER */
+.photo-viewer{
+    position:fixed;
+    inset:0;
+    z-index:900;
+    background:rgba(0,0,0,.96);
+    display:none;
+    align-items:center;
+    justify-content:center;
+}
+.photo-viewer.open{display:flex}
+.photo-viewer img{
+    max-width:100%;
+    max-height:90vh;
+    object-fit:contain;
+}
+.photo-viewer button{
+    position:absolute;
+    top:20px;
+    right:18px;
+    width:42px;
+    height:42px;
+    border:0;
+    border-radius:50%;
+    background:#333;
+    color:#fff;
+    font-size:25px;
+    cursor:pointer;
+}
+/* BOTTOM NAV */
+.tabbar{
+    position:fixed;
+    bottom:0;
+    left:50%;
+    transform:translateX(-50%);
+    width:100%;
+    max-width:var(--max);
+    z-index:350;
+    display:flex;
+    background:rgba(255,255,255,.97);
+    border-top:1px solid var(--sep);
+    padding-bottom:var(--sab);
+}
+.tab{
+    flex:1;
+    height:var(--tab);
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    gap:3px;
+    color:var(--label3);
+    position:relative;
+    padding-top:6px;
+}
+.tab .ico{
+    width:25px;
+    height:25px;
+}
+.tab span{
+    font-size:10px;
+    font-weight:600;
+    white-space:nowrap;
+}
+.tab.active{color:var(--fb)}
+.tab.active::before{
+    content:"";
+    position:absolute;
+    top:0;
+    left:0;
+    right:0;
+    height:3px;
+    background:var(--fb);
+}
+.tab .badge{
+    top:1px;
+    right:calc(50% - 24px);
+    min-width:18px;
+    height:18px;
+    font-size:9px;
+}
+@media(min-width:760px){
+    :root{--max:720px}
+    body{background:#DDE1E6}
+    .app,.tabbar,.sheet{
+        box-shadow:0 0 24px rgba(0,0,0,.07);
+    }
+    .cover{height:240px}
+}
+</style>
+</head>
+<body>
+<!-- ICON SPRITE -->
+<svg class="sprite" xmlns="http://www.w3.org/2000/svg">
+<symbol id="i-home" viewBox="0 0 24 24">
+<path d="M3 10.8 12 3l9 7.8v9.7a.5.5 0 0 1-.5.5h-6v-6h-5v6h-6a.5.5 0 0 1-.5-.5z"/>
+</symbol>
+<symbol id="i-reels" viewBox="0 0 24 24">
+<path d="M4 3h16a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Zm0 2v3h4L6 5H4Zm7 0 2 3h4l-2-3h-4Zm9 0h-2l2 3V5Zm-8 6v8l7-4-7-4Z"/>
+</symbol>
+<symbol id="i-friends" viewBox="0 0 24 24">
+<path d="M16 11a4 4 0 1 0-3.9-4.8A5 5 0 0 1 16 11ZM8 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm0 2c-3.3 0-6 1.7-6 3.8V21h12v-3.2C14 15.7 11.3 14 8 14Zm8-.5c-.7 0-1.4.1-2 .3 1.3.9 2 2.1 2 4V21h6v-3.2c0-2.4-2.7-4.3-6-4.3Z"/>
+</symbol>
+<symbol id="i-market" viewBox="0 0 24 24">
+<path d="M4 4h16l2 5a3 3 0 0 1-2 3v8H4v-8a3 3 0 0 1-2-3l2-5Zm2 2-1.2 3H8V6H6Zm4 0v3h4V6h-4Zm6 0v3h3.2L18 6h-2Zm-8 8v4h8v-4H8Z"/>
+</symbol>
+<symbol id="i-bell" viewBox="0 0 24 24">
+<path d="M12 22a2.5 2.5 0 0 0 2.45-2h-4.9A2.5 2.5 0 0 0 12 22Zm7-6V11a7 7 0 0 0-5.5-6.84V3a1.5 1.5 0 0 0-3 0v1.16A7 7 0 0 0 5 11v5l-2 2v1h18v-1l-2-2Z"/>
+</symbol>
+<symbol id="i-profile" viewBox="0 0 24 24">
+<path d="M12 12a5 5 0 1 0 0-10 5 5 0 0 0 0 10Zm0 2c-4.4 0-8 2.2-8 5v2h16v-2c0-2.8-3.6-5-8-5Z"/>
+</symbol>
+<symbol id="i-msg" viewBox="0 0 24 24">
+<path d="M3 4h18a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H7l-5 3V6a2 2 0 0 1 1-2Z"/>
+</symbol>
+<symbol id="i-camera" viewBox="0 0 24 24">
+<path d="M9 3 7.5 5H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-3.5L15 3H9Zm3 4a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6Z"/>
+</symbol>
+<symbol id="i-edit" viewBox="0 0 24 24">
+<path d="m3 17.25 11.06-11.06 3.75 3.75L6.75 21H3v-3.75ZM20.71 6.04a1 1 0 0 0 0-1.42l-2.34-2.34a1 1 0 0 0-1.42 0l-1.83 1.83 3.75 3.75 1.84-1.82Z"/>
+</symbol>
+<symbol id="i-work" viewBox="0 0 24 24">
+<path d="M9 3h6a2 2 0 0 1 2 2v2h3a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h3V5a2 2 0 0 1 2-2Zm0 4h6V5H9v2Zm-5 4v8h16v-8h-6v2h-4v-2H4Z"/>
+</symbol>
+<symbol id="i-school" viewBox="0 0 24 24">
+<path d="m12 3-11 6 11 6 9-4.91V17h2V9L12 3Zm-7 9.82V17l7 4 7-4v-4.18l-7 3.82-7-3.82Z"/>
+</symbol>
+<symbol id="i-pin" viewBox="0 0 24 24">
+<path d="M12 2a8 8 0 0 0-8 8c0 5.5 8 12 8 12s8-6.5 8-12a8 8 0 0 0-8-8Zm0 11a3 3 0 1 1 0-6 3 3 0 0 1 0 6Z"/>
+</symbol>
+<symbol id="i-heart" viewBox="0 0 24 24">
+<path d="M12 21s-9-5.8-9-12a5 5 0 0 1 9-3 5 5 0 0 1 9 3c0 6.2-9 12-9 12Z"/>
+</symbol>
+<symbol id="i-globe" viewBox="0 0 24 24">
+<path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm7.9 9h-3.1a15 15 0 0 0-1.3-5A8 8 0 0 1 19.9 11ZM12 4c1.1 1.5 1.8 4 2 7h-4c.2-3 1-5.5 2-7ZM4.1 13h3.1a15 15 0 0 0 1.3 5 8 8 0 0 1-4.4-5Zm3.1-2H4.1a8 8 0 0 1 4.4-5 15 15 0 0 0-1.3 5Zm2.8 2h4c-.2 3-1 5.5-2 7-1.1-1.5-1.8-4-2-7Zm5.4 5a15 15 0 0 0 1.3-5h3.1a8 8 0 0 1-4.4 5Z"/>
+</symbol>
+<symbol id="i-like" viewBox="0 0 24 24">
+<path d="M2 10h4v11H2zm6 11V10l5-8 2 1-1 6h6a2 2 0 0 1 2 2l-2 8a2 2 0 0 1-2 2z"/>
+</symbol>
+<symbol id="i-comment" viewBox="0 0 24 24">
+<path d="M3 3h18v15H8l-5 4z"/>
+</symbol>
+<symbol id="i-share" viewBox="0 0 24 24">
+<path d="m13 3 8 8-8 8v-5C7 14 4 17 2 21c0-8 4-12 11-13z"/>
+</symbol>
+<symbol id="i-dots" viewBox="0 0 24 24">
+<circle cx="5" cy="12" r="2"/>
+<circle cx="12" cy="12" r="2"/>
+<circle cx="19" cy="12" r="2"/>
+</symbol>
+<symbol id="i-plus" viewBox="0 0 24 24">
+<path d="M11 3h2v8h8v2h-8v8h-2v-8H3v-2h8z"/>
+</symbol>
+</svg>
+<div class="app">
+<!-- HEADER -->
+<header class="navbar">
+    <div class="navbar-inner">
+        <a href="home.html" class="navlink" aria-label="Home">
+            <svg class="ico"><use href="#i-home"/></svg>
+        </a>
+        <div class="title" id="navName">Jordan Reyes</div>
+        <div class="spacer"></div>
+        <a href="messages.html" class="navlink" aria-label="Messages">
+            <svg class="ico"><use href="#i-msg"/></svg>
+        </a>
+        <button class="nav-icon" id="notificationButton" aria-label="Notifications">
+            <svg class="ico"><use href="#i-bell"/></svg>
+            <span class="badge">99+</span>
+        </button>
+    </div>
+</header>
+<main class="scroll">
+<!-- COVER PHOTO -->
+<section class="cover" id="coverPhoto">
+    <button class="edit-cover" id="editCoverButton">
+        <svg class="ico ico-18"><use href="#i-camera"/></svg>
+        Edit cover photo
+    </button>
+</section>
+<!-- PROFILE HEADER -->
+<section class="phead">
+    <div class="avatar-row">
+        <div class="pavatar-wrap">
+            <div class="pavatar" id="profileAvatar"></div>
+            <button class="cam" id="editAvatarButton" aria-label="Change profile picture">
+                <svg class="ico ico-18"><use href="#i-camera"/></svg>
+            </button>
+        </div>
+    </div>
+    <h1 class="pname" id="profileName">Jordan Reyes</h1>
+    <p class="pbio" id="profileBio">
+        Austin by way of Denver. BBQ, FC, and bad decisions.
+    </p>
+    <div class="pfriends">
+        <span id="friendCount">1.2K</span> friends
+    </div>
+    <div class="mutual-avatars">
+        <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="">
+        <img src="https://randomuser.me/api/portraits/men/75.jpg" alt="">
+        <img src="https://randomuser.me/api/portraits/women/68.jpg" alt="">
+        <span>Followed by Sarah, Ryan and 18 others</span>
+    </div>
+    <div class="pbtns">
+        <button class="btn primary" id="addStoryButton">
+            <svg class="ico ico-18"><use href="#i-plus"/></svg>
+            Add to story
+        </button>
+        <button class="btn secondary" id="editProfileButton">
+            <svg class="ico ico-18"><use href="#i-edit"/></svg>
+            Edit profile
+        </button>
+    </div>
+    <!-- PROFILE TABS -->
+    <div class="segmented" id="profileTabs">
+        <button type="button" class="active" data-section="posts">Posts</button>
+        <button type="button" data-section="about">About</button>
+        <button type="button" data-section="friends">Friends</button>
+        <button type="button" data-section="photos">Photos</button>
+        <button type="button" data-section="more">More</button>
+    </div>
+</section>
+<!-- POSTS SECTION -->
+<section class="profile-section active" id="section-posts">
+    <!-- INTRODUCTION -->
+    <section class="group">
+        <h3>Intro</h3>
+        <div class="row">
+            <svg class="ico"><use href="#i-work"/></svg>
+            <span>Works at <b id="workText">Dell Technologies</b></span>
+        </div>
+        <div class="row">
+            <svg class="ico"><use href="#i-school"/></svg>
+            <span>Studied at <b id="schoolText">University of Texas at Austin</b></span>
+        </div>
+        <div class="row">
+            <svg class="ico"><use href="#i-pin"/></svg>
+            <span>Lives in <b id="cityText">Austin, Texas</b></span>
+        </div>
+        <div class="row">
+            <svg class="ico"><use href="#i-heart"/></svg>
+            <span>Joined Facebook</span>
+        </div>
+        <button class="edit-details" id="editDetailsButton">
+            Edit details
+        </button>
+    </section>
+    <!-- PHOTOS PREVIEW -->
+    <section class="group">
+        <h3>Photos</h3>
+        <div class="photos">
+            <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=400" alt="Photo 1">
+            <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?w=400" alt="Photo 2">
+            <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=400" alt="Photo 3">
+            <img src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=400" alt="Photo 4">
+            <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=400" alt="Photo 5">
+            <img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=400" alt="Photo 6">
+        </div>
+        <button class="photos-more" data-open-section="photos">
+            See all photos
+        </button>
+    </section>
+    <!-- FRIENDS PREVIEW -->
+    <section class="group">
+        <h3>Friends</h3>
+        <div class="pfriends">1,204 friends</div>
+        <div class="friend-grid">
+            <div class="friend-card">
+                <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="">
+                <b>Sarah Mitchell</b>
+            </div>
+            <div class="friend-card">
+                <img src="https://randomuser.me/api/portraits/men/75.jpg" alt="">
+                <b>Ryan Kowalski</b>
+            </div>
+            <div class="friend-card">
+                <img src="https://randomuser.me/api/portraits/women/68.jpg" alt="">
+                <b>Lauren Pierce</b>
+            </div>
+            <div class="friend-card">
+                <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="">
+                <b>Mike Delgado</b>
+            </div>
+        </div>
+        <button class="photos-more" data-open-section="friends">
+            See all friends
+        </button>
+    </section>
+    <!-- PROFILE POSTS -->
+    <section class="group">
+        <h3>Posts</h3>
+    </section>
+    <article class="post">
+        <div class="post-h">
+            <div class="av" id="postAvatar1"
+                 style="background-image:url('https://randomuser.me/api/portraits/men/32.jpg')"></div>
+            <div class="who">
+                <b class="post-author">Jordan Reyes</b>
+                <div class="meta">
+                    3h · <svg class="ico ico-14"><use href="#i-globe"/></svg>
+                </div>
+            </div>
+            <button class="more">
+                <svg class="ico"><use href="#i-dots"/></svg>
+            </button>
+        </div>
+        <div class="post-body">
+            <p>Good food, good company and a beautiful weekend. Sometimes that's all you need.</p>
+        </div>
+        <img class="post-img"
+             src="https://images.unsplash.com/photo-1544025162-d76694265947?w=900"
+             alt="Food">
+        <div class="counts">
+            <div class="reacts">
+                <span class="b">👍</span>
+                <span class="h">♥</span>
+            </div>
+            <span class="like-count">86</span>
+            <div class="spacer"></div>
+            <span><span class="comment-count">12</span> comments · 3 shares</span>
+        </div>
+        <div class="actions">
+            <button type="button" data-like>
+                <svg class="ico"><use href="#i-like"/></svg>
+                Like
+            </button>
+            <button type="button" data-comment>
+                <svg class="ico"><use href="#i-comment"/></svg>
+                Comment
+            </button>
+            <button type="button" data-share>
+                <svg class="ico"><use href="#i-share"/></svg>
+                Share
+            </button>
+        </div>
+        <div class="comments">
+            <div class="comment">
+                <div class="av"
+                     style="background-image:url('https://randomuser.me/api/portraits/women/44.jpg')"></div>
+                <div class="bub">
+                    <b>Sarah Mitchell</b>
+                    Looks delicious!
+                </div>
+            </div>
+            <form class="comment-form">
+                <div class="av" id="commentAvatar1"
+                     style="background-image:url('https://randomuser.me/api/portraits/men/32.jpg')"></div>
+                <input type="text" placeholder="Write a comment..." required>
+            </form>
+        </div>
+    </article>
+    <div class="section-gap"></div>
+    <article class="post">
+        <div class="post-h">
+            <div class="av"
+                 style="background-image:url('https://randomuser.me/api/portraits/men/32.jpg')"></div>
+            <div class="who">
+                <b class="post-author">Jordan Reyes</b>
+                <div class="meta">
+                    Yesterday · <svg class="ico ico-14"><use href="#i-globe"/></svg>
+                </div>
+            </div>
+            <button class="more">
+                <svg class="ico"><use href="#i-dots"/></svg>
+            </button>
+        </div>
+        <div class="post-body">
+            <p>Exploring new places and making memories. Life is better when you get out there.</p>
+        </div>
+        <img class="post-img"
+             src="https://images.unsplash.com/photo-1500534623283-312aade485b7?w=900"
+             alt="Travel">
+        <div class="counts">
+            <div class="reacts"><span class="b">👍</span></div>
+            <span class="like-count">142</span>
+            <div class="spacer"></div>
+            <span><span class="comment-count">24</span> comments · 6 shares</span>
+        </div>
+        <div class="actions">
+            <button type="button" data-like>
+                <svg class="ico"><use href="#i-like"/></svg>
+                Like
+            </button>
+            <button type="button" data-comment>
+                <svg class="ico"><use href="#i-comment"/></svg>
+                Comment
+            </button>
+            <button type="button" data-share>
+                <svg class="ico"><use href="#i-share"/></svg>
+                Share
+            </button>
+        </div>
+        <div class="comments">
+            <form class="comment-form">
+                <div class="av"
+                     style="background-image:url('https://randomuser.me/api/portraits/men/32.jpg')"></div>
+                <input type="text" placeholder="Write a comment..." required>
+            </form>
+        </div>
+    </article>
+</section>
+<!-- ABOUT SECTION -->
+<section class="profile-section" id="section-about">
+    <section class="group">
+        <h3>About Jordan</h3>
+        <div class="row">
+            <svg class="ico"><use href="#i-work"/></svg>
+            <span>Works at <b id="aboutWork">Dell Technologies</b></span>
+        </div>
+        <div class="row">
+            <svg class="ico"><use href="#i-school"/></svg>
+            <span>Studied at <b id="aboutSchool">University of Texas at Austin</b></span>
+        </div>
+        <div class="row">
+            <svg class="ico"><use href="#i-pin"/></svg>
+            <span>Lives in <b id="aboutCity">Austin, Texas</b></span>
+        </div>
+        <div class="row">
+            <svg class="ico"><use href="#i-heart"/></svg>
+            <span>From <b id="aboutFrom">Denver, Colorado</b></span>
+        </div>
+        <div class="row">
+            <svg class="ico"><use href="#i-globe"/></svg>
+            <span>Birthday: <b id="aboutBirthday">March 14</b></span>
+        </div>
+        <button class="edit-details" id="aboutEditButton">
+            Edit profile information
+        </button>
+    </section>
+</section>
+<!-- FRIENDS SECTION -->
+<section class="profile-section" id="section-friends">
+    <section class="group">
+        <h3>Friends</h3>
+        <div class="pfriends">1,204 friends</div>
+        <div class="friend-grid">
+            <div class="friend-card">
+                <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="">
+                <b>Sarah Mitchell</b>
+            </div>
+            <div class="friend-card">
+                <img src="https://randomuser.me/api/portraits/men/75.jpg" alt="">
+                <b>Ryan Kowalski</b>
+            </div>
+            <div class="friend-card">
+                <img src="https://randomuser.me/api/portraits/women/68.jpg" alt="">
+                <b>Lauren Pierce</b>
+            </div>
+            <div class="friend-card">
+                <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="">
+                <b>Mike Delgado</b>
+            </div>
+            <div class="friend-card">
+                <img src="https://randomuser.me/api/portraits/women/22.jpg" alt="">
+                <b>Kelsey Brennan</b>
+            </div>
+            <div class="friend-card">
+                <img src="https://randomuser.me/api/portraits/men/46.jpg" alt="">
+                <b>Travis Boyd</b>
+            </div>
+        </div>
+    </section>
+</section>
+<!-- PHOTOS SECTION -->
+<section class="profile-section" id="section-photos">
+    <section class="group">
+        <h3>Photos</h3>
+        <div class="photos">
+            <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=500" alt="">
+            <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?w=500" alt="">
+            <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=500" alt="">
+            <img src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=500" alt="">
+            <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=500" alt="">
+            <img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=500" alt="">
+            <img src="https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=500" alt="">
+            <img src="https://images.unsplash.com/photo-1519608487953-e999c86e7455?w=500" alt="">
+            <img src="https://images.unsplash.com/photo-1493246507139-91e8fad9978e?w=500" alt="">
+        </div>
+    </section>
+</section>
+<!-- MORE SECTION -->
+<section class="profile-section" id="section-more">
+    <section class="group">
+        <h3>More about Jordan</h3>
+        <div class="row">
+            <svg class="ico"><use href="#i-work"/></svg>
+            <span>Work and education</span>
+        </div>
+        <div class="row">
+            <svg class="ico"><use href="#i-pin"/></svg>
+            <span>Places lived</span>
+        </div>
+        <div class="row">
+            <svg class="ico"><use href="#i-heart"/></svg>
+            <span>Life events</span>
+        </div>
+        <div class="row">
+            <svg class="ico"><use href="#i-globe"/></svg>
+            <span>Contact and basic information</span>
+        </div>
+    </section>
+</section>
+</main>
+<!-- EDIT PROFILE OVERLAY -->
+<div class="scrim" id="editScrim"></div>
+<section class="sheet" id="editSheet">
+    <div class="grabber"></div>
+    <div class="sheet-h">
+        <button type="button" id="cancelEdit">Cancel</button>
+        <b>Edit profile</b>
+        <button type="button" id="saveEdit">Save</button>
+    </div>
+    <div class="sheet-body">
+        <h4>Profile pictures</h4>
+        <label class="filebtn">
+            Edit profile picture
+            <span>Upload</span>
+            <input type="file" id="avatarUpload" accept="image/*">
+        </label>
+        <label class="filebtn">
+            Edit cover photo
+            <span>Upload</span>
+            <input type="file" id="coverUpload" accept="image/*">
+        </label>
+        <h4>Basic information</h4>
+        <input class="edit-input" id="editName"
+               type="text" placeholder="Name">
+        <textarea class="edit-input" id="editBio"
+                  placeholder="Bio"></textarea>
+        <input class="edit-input" id="editBirthday"
+               type="text" placeholder="Birthday">
+        <h4>Places</h4>
+        <input class="edit-input" id="editCity"
+               type="text" placeholder="Current city">
+        <input class="edit-input" id="editFrom"
+               type="text" placeholder="Hometown">
+        <h4>Work and education</h4>
+        <input class="edit-input" id="editWork"
+               type="text" placeholder="Work">
+        <input class="edit-input" id="editSchool"
+               type="text" placeholder="School">
+        <button class="save-profile" id="saveEditBottom">
+            Save changes
+        </button>
+    </div>
+</section>
+<!-- PHOTO VIEWER -->
+<div class="photo-viewer" id="photoViewer">
+    <button type="button" id="closeViewer">×</button>
+    <img id="viewerImage" src="" alt="Profile photo">
+</div>
+<!-- BOTTOM NAVIGATION -->
+<nav class="tabbar">
+    <a href="home.html" class="tab">
+        <svg class="ico"><use href="#i-home"/></svg>
+        <span>Home</span>
+    </a>
+    <a href="reels.html" class="tab">
+        <svg class="ico"><use href="#i-reels"/></svg>
+        <span>Reels</span>
+    </a>
+    <a href="friends.html" class="tab">
+        <svg class="ico"><use href="#i-friends"/></svg>
+        <span>Friends</span>
+    </a>
+    <a href="marketplace.html" class="tab">
+        <svg class="ico"><use href="#i-market"/></svg>
+        <span>Marketplace</span>
+    </a>
+    <a href="notifications.html" class="tab">
+        <svg class="ico"><use href="#i-bell"/></svg>
+        <span>Notifications</span>
+        <span class="badge">99+</span>
+    </a>
+    <a href="profile.html" class="tab active">
+        <svg class="ico"><use href="#i-profile"/></svg>
+        <span>Profile</span>
+    </a>
+</nav>
+</div>
+<script>
+/*
+  Facebook profile frontend.
+  No localStorage or sessionStorage.
+  Profile data will later be loaded and saved through the Node.js API.
+*/
+const API_BASE = "http://127.0.0.1:8080/api";
+const profileData = {
+    name:"Jordan Reyes",
+    bio:"Austin by way of Denver. BBQ, FC, and bad decisions.",
+    birthday:"March 14, 1996",
+    city:"Austin, Texas",
+    from:"Denver, Colorado",
+    work:"Dell Technologies",
+    school:"University of Texas at Austin",
+    avatar:"https://randomuser.me/api/portraits/men/32.jpg",
+    cover:"https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=1200"
+};
+let selectedAvatar = null;
+let selectedCover = null;
+/* PROFILE DATA DISPLAY */
+function paintProfile(){
+    document.getElementById("profileName").textContent =
+        profileData.name;
+    document.getElementById("navName").textContent =
+        profileData.name;
+    document.getElementById("profileBio").textContent =
+        profileData.bio;
+    document.getElementById("profileAvatar").style.backgroundImage =
+        `url("${profileData.avatar}")`;
+    document.getElementById("coverPhoto").style.backgroundImage =
+        `url("${profileData.cover}")`;
+    document.getElementById("workText").textContent =
+        profileData.work;
+    document.getElementById("schoolText").textContent =
+        profileData.school;
+    document.getElementById("cityText").textContent =
+        profileData.city;
+    document.getElementById("aboutWork").textContent =
+        profileData.work;
+    document.getElementById("aboutSchool").textContent =
+        profileData.school;
+    document.getElementById("aboutCity").textContent =
+        profileData.city;
+    document.getElementById("aboutFrom").textContent =
+        profileData.from;
+    document.getElementById("aboutBirthday").textContent =
+        profileData.birthday;
+    document.querySelectorAll(".post-author").forEach(element => {
+        element.textContent = profileData.name;
+    });
+    document.querySelectorAll("#postAvatar1,#commentAvatar1").forEach(element => {
+        element.style.backgroundImage = `url("${profileData.avatar}")`;
+    });
+}
+/* PROFILE TABS */
+document.querySelectorAll("[data-section]").forEach(button => {
+    button.addEventListener("click", function(){
+        const sectionName = this.dataset.section;
+        document.querySelectorAll("[data-section]").forEach(tab => {
+            tab.classList.remove("active");
+        });
+        document.querySelectorAll(".profile-section").forEach(section => {
+            section.classList.remove("active");
+        });
+        this.classList.add("active");
+        const target = document.getElementById("section-" + sectionName);
+        if(target){
+            target.classList.add("active");
+        }
+        window.scrollTo({
+            top:0,
+            behavior:"smooth"
+        });
+    });
+});
+/* OPEN A PROFILE SECTION */
+document.querySelectorAll("[data-open-section]").forEach(button => {
+    button.addEventListener("click", function(){
+        const sectionName = this.dataset.openSection;
+        const targetButton =
+            document.querySelector(`[data-section="${sectionName}"]`);
+        if(targetButton){
+            targetButton.click();
+        }
+    });
+});
+/* EDIT PROFILE SHEET */
+const editSheet = document.getElementById("editSheet");
+const editScrim = document.getElementById("editScrim");
+function openEdit(){
+    document.getElementById("editName").value =
+        profileData.name;
+    document.getElementById("editBio").value =
+        profileData.bio;
+    document.getElementById("editBirthday").value =
+        profileData.birthday;
+    document.getElementById("editCity").value =
+        profileData.city;
+    document.getElementById("editFrom").value =
+        profileData.from;
+    document.getElementById("editWork").value =
+        profileData.work;
+    document.getElementById("editSchool").value =
+        profileData.school;
+    editScrim.classList.add("open");
+    editSheet.classList.add("open");
+}
+function closeEdit(){
+    editScrim.classList.remove("open");
+    editSheet.classList.remove("open");
+}
+document.getElementById("editProfileButton")
+    .addEventListener("click",openEdit);
+document.getElementById("editDetailsButton")
+    .addEventListener("click",openEdit);
+document.getElementById("aboutEditButton")
+    .addEventListener("click",openEdit);
+document.getElementById("cancelEdit")
+    .addEventListener("click",closeEdit);
+editScrim.addEventListener("click",closeEdit);
+/* IMAGE UPLOAD PREVIEW */
+function previewImage(file,inputType){
+    if(!file) return;
+    const reader = new FileReader();
+    reader.onload = function(event){
+        if(inputType === "avatar"){
+            selectedAvatar = event.target.result;
+            document.getElementById("profileAvatar")
+                .style.backgroundImage =
+                `url("${selectedAvatar}")`;
+        }
+        if(inputType === "cover"){
+            selectedCover = event.target.result;
+            document.getElementById("coverPhoto")
+                .style.backgroundImage =
+                `url("${selectedCover}")`;
+        }
+    };
+    reader.readAsDataURL(file);
+}
+document.getElementById("avatarUpload")
+    .addEventListener("change",function(){
+        previewImage(this.files[0],"avatar");
+    });
+document.getElementById("coverUpload")
+    .addEventListener("change",function(){
+        previewImage(this.files[0],"cover");
+    });
+document.getElementById("editAvatarButton")
+    .addEventListener("click",function(){
+        openEdit();
+        document.getElementById("avatarUpload").click();
+    });
+document.getElementById("editCoverButton")
+    .addEventListener("click",function(){
+        openEdit();
+        document.getElementById("coverUpload").click();
+    });
+/* SAVE PROFILE */
+function saveProfile(){
+    profileData.name =
+        document.getElementById("editName").value.trim() ||
+        profileData.name;
+    profileData.bio =
+        document.getElementById("editBio").value.trim();
+    profileData.birthday =
+        document.getElementById("editBirthday").value.trim();
+    profileData.city =
+        document.getElementById("editCity").value.trim();
+    profileData.from =
+        document.getElementById("editFrom").value.trim();
+    profileData.work =
+        document.getElementById("editWork").value.trim();
+    profileData.school =
+        document.getElementById("editSchool").value.trim();
+    if(selectedAvatar){
+        profileData.avatar = selectedAvatar;
+    }
+    if(selectedCover){
+        profileData.cover = selectedCover;
+    }
+    paintProfile();
+    closeEdit();
+    selectedAvatar = null;
+    selectedCover = null;
+    alert("Profile updated on this page. Permanent saving will be connected to the backend.");
+}
+document.getElementById("saveEdit")
+    .addEventListener("click",saveProfile);
+document.getElementById("saveEditBottom")
+    .addEventListener("click",saveProfile);
+/* LIKE BUTTONS */
+document.querySelectorAll("[data-like]").forEach(button => {
+    button.addEventListener("click",function(){
+        const post = this.closest(".post");
+        const count = post.querySelector(".like-count");
+        const liked = this.classList.toggle("liked");
+        count.textContent =
+            Number(count.textContent) + (liked ? 1 : -1);
+        this.innerHTML = liked
+            ? '<svg class="ico"><use href="#i-like"/></svg> Liked'
+            : '<svg class="ico"><use href="#i-like"/></svg> Like';
+    });
+});
+/* COMMENTS */
+document.querySelectorAll("[data-comment]").forEach(button => {
+    button.addEventListener("click",function(){
+        const comments =
+            this.closest(".post").querySelector(".comments");
+        comments.classList.toggle("open");
+        if(comments.classList.contains("open")){
+            comments.querySelector("input")?.focus();
+        }
+    });
+});
+/* ADD COMMENT */
+document.querySelectorAll(".comment-form").forEach(form => {
+    form.addEventListener("submit",function(event){
+        event.preventDefault();
+        const input = this.querySelector("input");
+        const value = input.value.trim();
+        if(!value) return;
+        const comment = document.createElement("div");
+        comment.className = "comment";
+        const avatar = document.createElement("div");
+        avatar.className = "av";
+        avatar.style.backgroundImage =
+            `url("${profileData.avatar}")`;
+        const bubble = document.createElement("div");
+        bubble.className = "bub";
+        const name = document.createElement("b");
+        name.textContent = profileData.name;
+        const text = document.createElement("span");
+        text.textContent = value;
+        bubble.append(name,text);
+        comment.append(avatar,bubble);
+        this.before(comment);
+        input.value = "";
+        const count =
+            this.closest(".post").querySelector(".comment-count");
+        if(count){
+            count.textContent =
+                Number(count.textContent) + 1;
+        }
+    });
+});
+/* SHARE */
+document.querySelectorAll("[data-share]").forEach(button => {
+    button.addEventListener("click",async function(){
+        try{
+            if(navigator.share){
+                await navigator.share({
+                    title:profileData.name + " on Facebook",
+                    url:window.location.href
+                });
+            }else if(navigator.clipboard){
+                await navigator.clipboard.writeText(
+                    window.location.href
+                );
+                alert("Link copied.");
+            }else{
+                alert("Sharing is not supported in this browser.");
+            }
+        }catch(error){
+            if(error.name !== "AbortError"){
+                alert("Unable to share this post.");
+            }
+        }
+    });
+});
+/* PHOTO VIEWER */
+const photoViewer =
+    document.getElementById("photoViewer");
+const viewerImage =
+    document.getElementById("viewerImage");
+document.querySelectorAll(".photos img,.post-img").forEach(photo => {
+    photo.addEventListener("click",function(){
+        viewerImage.src = this.src;
+        photoViewer.classList.add("open");
+    });
+});
+function closeViewer(){
+    photoViewer.classList.remove("open");
+    viewerImage.src = "";
+}
+document.getElementById("closeViewer")
+    .addEventListener("click",closeViewer);
+photoViewer.addEventListener("click",function(event){
+    if(event.target === photoViewer){
+        closeViewer();
+    }
+});
+/* OTHER BUTTONS */
+document.getElementById("addStoryButton")
+    .addEventListener("click",function(){
+        alert("Story creation will be connected to the backend.");
+    });
+document.getElementById("notificationButton")
+    .addEventListener("click",function(){
+        window.location.href = "notifications.html";
+    });
+/* INITIALISE PROFILE */
+paintProfile();
+</script>
+</body>
+</html>

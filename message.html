@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chats</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{
+--blue:#0866ff;
+--text:#050505;
+--secondary:#65676b;
+--bg:#f0f2f5;
+--line:#e4e6eb;
+}
+body{
+font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+color:var(--text);
+background:#fff;
+}
+a{text-decoration:none;color:inherit}
+button{font:inherit;border:0;background:none;cursor:pointer}
+
+.header{
+height:58px;
+display:flex;
+align-items:center;
+justify-content:space-between;
+padding:0 15px;
+background:white;
+}
+.header-left{display:flex;align-items:center;gap:13px}
+.back{
+font-size:29px;
+color:var(--blue);
+line-height:1;
+}
+.title{
+font-size:25px;
+font-weight:750;
+letter-spacing:-.5px;
+}
+.header-actions{display:flex;gap:10px}
+.icon-btn{
+width:39px;
+height:39px;
+border-radius:50%;
+background:var(--bg);
+display:grid;
+place-items:center;
+}
+.icon-btn svg{width:21px;height:21px;fill:currentColor}
+
+.search-wrap{padding:7px 15px 12px}
+.search{
+height:39px;
+background:var(--bg);
+border-radius:22px;
+display:flex;
+align-items:center;
+gap:9px;
+padding:0 13px;
+}
+.search svg{width:19px;height:19px;fill:#65676b}
+.search input{
+border:0;
+background:transparent;
+outline:none;
+font-size:15px;
+width:100%;
+}
+.active-row{
+display:flex;
+gap:17px;
+overflow-x:auto;
+padding:10px 15px 15px;
+scrollbar-width:none;
+}
+.active-row::-webkit-scrollbar{display:none}
+.active-person{
+min-width:61px;
+text-align:center;
+font-size:12px;
+color:var(--secondary);
+}
+.active-picture{
+width:58px;
+height:58px;
+border-radius:50%;
+position:relative;
+margin:0 auto 6px;
+}
+.active-picture img{
+width:100%;
+height:100%;
+border-radius:50%;
+object-fit:cover;
+}
+.online{
+position:absolute;
+width:14px;
+height:14px;
+border:2px solid white;
+border-radius:50%;
+background:#31a24c;
+right:0;
+bottom:0;
+}
+.section-heading{
+font-size:17px;
+font-weight:750;
+padding:12px 15px 8px;
+}
+.conversation{
+display:flex;
+align-items:center;
+padding:10px 15px;
+gap:11px;
+min-height:78px;
+}
+.conversation:active{background:#f5f6f7}
+.picture-wrap{
+width:58px;
+height:58px;
+position:relative;
+flex-shrink:0;
+}
+.picture-wrap img{
+width:100%;
+height:100%;
+border-radius:50%;
+object-fit:cover;
+}
+.conversation-info{flex:1;min-width:0}
+.person-name{
+font-size:15px;
+font-weight:650;
+margin-bottom:5px;
+}
+.last-message{
+font-size:13px;
+color:var(--secondary);
+white-space:nowrap;
+overflow:hidden;
+text-overflow:ellipsis;
+}
+.last-message.unread{
+font-weight:700;
+color:var(--text);
+}
+.conversation-meta{
+display:flex;
+align-items:center;
+flex-direction:column;
+gap:7px;
+font-size:11px;
+color:var(--secondary);
+}
+.unread-dot{
+width:10px;
+height:10px;
+border-radius:50%;
+background:var(--blue);
+}
+.bottom-nav{
+position:fixed;
+bottom:0;
+left:0;
+right:0;
+height:61px;
+border-top:1px solid var(--line);
+background:#fff;
+display:flex;
+justify-content:space-around;
+align-items:center;
+z-index:10;
+}
+.nav-item{
+flex:1;
+text-align:center;
+font-size:10px;
+font-weight:600;
+color:#65676b;
+}
+.nav-icon{
+display:block;
+font-size:21px;
+margin-bottom:3px;
+}
+.nav-item.active{color:var(--blue)}
+main{padding-bottom:75px}
+@media(min-width:700px){
+body{background:#f0f2f5}
+main{max-width:680px;margin:auto;background:white;min-height:100vh}
+.header{max-width:680px;margin:auto}
+}
+</style>
+</head>
+
+<body>
+
+<header class="header">
+<div class="header-left">
+<a href="home.html" class="back">‹</a>
+<h1 class="title">Chats</h1>
+</div>
+
+<div class="header-actions">
+<button class="icon-btn" aria-label="New message" id="newMessage">
+<svg viewBox="0 0 24 24">
+<path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zm17.71-10.04a1 1 0 000-1.42l-2.5-2.5a1 1 0 00-1.42 0l-1.83 1.83 3.75 3.75 2-1.66z"/>
+</svg>
+</button>
+<button class="icon-btn" aria-label="More options">
+<svg viewBox="0 0 24 24">
+<circle cx="5" cy="12" r="2"/>
+<circle cx="12" cy="12" r="2"/>
+<circle cx="19" cy="12" r="2"/>
+</svg>
+</button>
+</div>
+</header>
+
+<main>
+
+<div class="search-wrap">
+<div class="search">
+<svg viewBox="0 0 24 24">
+<path d="M15.5 14h-.79l-.28-.27A6.5 6.5 0 1014 15.5l.27.28v.79L20 22l2-2-6.5-6zm-5 0A4.5 4.5 0 1110.5 5a4.5 4.5 0 010 9z"/>
+</svg>
+<input id="searchInput" type="search" placeholder="Search">
+</div>
+</div>
+
+<div class="active-row">
+
+<div class="active-person">
+<div class="active-picture">
+<img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150" alt="">
+<span class="online"></span>
+</div>
+Your note
+</div>
+
+<div class="active-person">
+<div class="active-picture">
+<img src="https://images.unsplash.com/photo-1500649763100-7c4a6e2c2c77?w=150" alt="">
+<span class="online"></span>
+</div>
+Michael
+</div>
+
+<div class="active-person">
+<div class="active-picture">
+<img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?w=150" alt="">
+<span class="online"></span>
+</div>
+Jessica
+</div>
+
+<div class="active-person">
+<div class="active-picture">
+<img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=150" alt="">
+<span class="online"></span>
+</div>
+David
+</div>
+
+<div class="active-person">
+<div class="active-picture">
+<img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=150" alt="">
+<span class="online"></span>
+</div>
+Emily
+</div>
+
+</div>
+
+<h2 class="section-heading">Messages</h2>
+
+<div id="conversationList">
+
+<a class="conversation" href="chat.html?person=Megan%20Ellis">
+<div class="picture-wrap">
+<img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?w=150" alt="">
+<span class="online"></span>
+</div>
+<div class="conversation-info">
+<div class="person-name">Megan Ellis</div>
+<div class="last-message unread">You: Are you coming Saturday?</div>
+</div>
+<div class="conversation-meta">
+<span>2m</span>
+<span class="unread-dot"></span>
+</div>
+</a>
+
+<a class="conversation" href="chat.html?person=Travis%20Boyd">
+<div class="picture-wrap">
+<img src="https://images.unsplash.com/photo-1500649763100-7c4a6e2c2c77?w=150" alt="">
+</div>
+<div class="conversation-info">
+<div class="person-name">Travis Boyd</div>
+<div class="last-message">That sounds good, bro.</div>
+</div>
+<div class="conversation-meta"><span>15m</span></div>
+</a>
+
+<a class="conversation" href="chat.html?person=Amanda%20Reyes">
+<div class="picture-wrap">
+<img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150" alt="">
+<span class="online"></span>
+</div>
+<div class="conversation-info">
+<div class="person-name">Amanda Reyes</div>
+<div class="last-message unread">Sent you a photo</div>
+</div>
+<div class="conversation-meta">
+<span>35m</span>
+<span class="unread-dot"></span>
+</div>
+</a>
+
+<a class="conversation" href="chat.html?person=Chris%20Whitaker">
+<div class="picture-wrap">
+<img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=150" alt="">
+</div>
+<div class="conversation-info">
+<div class="person-name">Chris Whitaker</div>
+<div class="last-message">Haha, that's funny 😂</div>
+</div>
+<div class="conversation-meta"><span>1h</span></div>
+</a>
+
+<a class="conversation" href="chat.html?person=Danielle%20Ross">
+<div class="picture-wrap">
+<img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=150" alt="">
+</div>
+<div class="conversation-info">
+<div class="person-name">Danielle Ross</div>
+<div class="last-message">Thank you so much ❤️</div>
+</div>
+<div class="conversation-meta"><span>3h</span></div>
+</a>
+
+<a class="conversation" href="chat.html?person=Omar%20Haddad">
+<div class="picture-wrap">
+<img src="https://images.unsplash.com/photo-1504593811423-6dd665756598?w=150" alt="">
+</div>
+<div class="conversation-info">
+<div class="person-name">Omar Haddad</div>
+<div class="last-message">See you tomorrow.</div>
+</div>
+<div class="conversation-meta"><span>Yesterday</span></div>
+</a>
+
+<a class="conversation" href="chat.html?person=Lauren%20Pierce">
+<div class="picture-wrap">
+<img src="https://images.unsplash.com/photo-1512316609839-ce289d3eba0a?w=150" alt="">
+</div>
+<div class="conversation-info">
+<div class="person-name">Lauren Pierce</div>
+<div class="last-message">Have a lovely evening!</div>
+</div>
+<div class="conversation-meta"><span>Yesterday</span></div>
+</a>
+
+</div>
+
+</main>
+
+<nav class="bottom-nav">
+<a class="nav-item" href="home.html"><span class="nav-icon">⌂</span>Home</a>
+<a class="nav-item" href="#"><span class="nav-icon">♙</span>Friends</a>
+<a class="nav-item" href="#"><span class="nav-icon">▶</span>Video</a>
+<a class="nav-item" href="#"><span class="nav-icon">▣</span>Marketplace</a>
+<a class="nav-item active" href="messages.html"><span class="nav-icon">●</span>Chats</a>
+<a class="nav-item" href="menu.html"><span class="nav-icon">☰</span>Menu</a>
+</nav>
+
+<script>
+const searchInput=document.getElementById("searchInput");
+
+searchInput.addEventListener("input",()=>{
+const value=searchInput.value.toLowerCase();
+
+document.querySelectorAll(".conversation").forEach(row=>{
+const name=row.querySelector(".person-name").textContent.toLowerCase();
+row.style.display=name.includes(value)?"flex":"none";
+});
+});
+
+document.getElementById("newMessage").addEventListener("click",()=>{
+searchInput.focus();
+});
+</script>
+
+</body>
+</html>

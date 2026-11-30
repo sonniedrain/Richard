@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chat</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{
+--blue:#0866ff;
+--text:#050505;
+--secondary:#65676b;
+--bg:#f0f2f5;
+--line:#e4e6eb;
+--outgoing:#0866ff;
+--incoming:#e4e6eb;
+}
+body{
+font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+background:white;
+color:var(--text);
+height:100vh;
+overflow:hidden;
+}
+button{font:inherit;border:0;background:none;cursor:pointer}
+a{text-decoration:none;color:inherit}
+
+.chat-app{
+height:100vh;
+display:flex;
+flex-direction:column;
+max-width:680px;
+margin:auto;
+background:white;
+}
+.header{
+height:61px;
+display:flex;
+align-items:center;
+gap:11px;
+padding:0 12px;
+border-bottom:1px solid var(--line);
+flex-shrink:0;
+}
+.back{
+font-size:30px;
+color:var(--blue);
+line-height:1;
+}
+.avatar-wrap{
+width:40px;
+height:40px;
+position:relative;
+flex-shrink:0;
+}
+.avatar-wrap img{
+width:100%;
+height:100%;
+border-radius:50%;
+object-fit:cover;
+}
+.online{
+position:absolute;
+right:0;
+bottom:0;
+width:12px;
+height:12px;
+background:#31a24c;
+border:2px solid white;
+border-radius:50%;
+}
+.contact-info{flex:1;min-width:0}
+.contact-name{
+font-size:16px;
+font-weight:700;
+white-space:nowrap;
+overflow:hidden;
+text-overflow:ellipsis;
+}
+.contact-status{
+font-size:12px;
+color:var(--secondary);
+margin-top:2px;
+}
+.header-actions{
+display:flex;
+align-items:center;
+gap:15px;
+color:var(--blue);
+}
+.header-actions button{
+width:30px;
+height:35px;
+display:grid;
+place-items:center;
+}
+.header-actions svg{
+width:23px;
+height:23px;
+fill:currentColor;
+}
+
+.thread{
+flex:1;
+overflow-y:auto;
+padding:18px 12px 14px;
+display:flex;
+flex-direction:column;
+gap:9px;
+}
+.date-divider{
+text-align:center;
+font-size:11px;
+font-weight:600;
+color:var(--secondary);
+margin:8px 0 15px;
+}
+.message-row{
+display:flex;
+align-items:flex-end;
+gap:7px;
+max-width:86%;
+}
+.message-row.outgoing{
+align-self:flex-end;
+justify-content:flex-end;
+}
+.message-row.incoming{
+align-self:flex-start;
+}
+.small-avatar{
+width:27px;
+height:27px;
+border-radius:50%;
+object-fit:cover;
+flex-shrink:0;
+}
+.bubble{
+padding:10px 13px;
+border-radius:19px;
+font-size:15px;
+line-height:1.35;
+overflow-wrap:anywhere;
+}
+.incoming .bubble{
+background:var(--incoming);
+color:var(--text);
+border-bottom-left-radius:5px;
+}
+.outgoing .bubble{
+background:var(--outgoing);
+color:white;
+border-bottom-right-radius:5px;
+}
+.message-time{
+text-align:center;
+font-size:10px;
+color:var(--secondary);
+margin:5px 0;
+}
+.image-message{
+width:230px;
+max-width:100%;
+border-radius:17px;
+overflow:hidden;
+}
+.image-message img{width:100%;display:block}
+.seen{
+font-size:11px;
+color:var(--secondary);
+text-align:right;
+padding:2px 7px;
+}
+.composer{
+min-height:59px;
+display:flex;
+align-items:center;
+gap:9px;
+padding:8px 11px;
+border-top:1px solid var(--line);
+flex-shrink:0;
+background:white;
+}
+.composer-icon{
+width:27px;
+height:34px;
+display:grid;
+place-items:center;
+color:var(--blue);
+font-size:23px;
+flex-shrink:0;
+}
+.input-wrap{
+flex:1;
+min-width:0;
+background:var(--bg);
+border-radius:22px;
+display:flex;
+align-items:center;
+padding:0 12px;
+}
+.input-wrap input{
+height:39px;
+width:100%;
+border:0;
+outline:none;
+background:transparent;
+font-size:15px;
+}
+.emoji{
+font-size:21px;
+color:var(--blue);
+}
+.send{
+width:32px;
+height:36px;
+color:var(--blue);
+display:grid;
+place-items:center;
+font-size:23px;
+}
+.send:disabled{opacity:.4}
+@media(min-width:700px){
+body{background:#f0f2f5}
+.chat-app{box-shadow:0 0 5px #00000015}
+}
+</style>
+</head>
+
+<body>
+
+<div class="chat-app">
+
+<header class="header">
+
+<a href="messages.html" class="back">‹</a>
+
+<div class="avatar-wrap">
+<img id="contactAvatar"
+src="https://images.unsplash.com/photo-1517841905240-472988babdf9?w=150"
+alt="Contact">
+<span class="online"></span>
+</div>
+
+<div class="contact-info">
+<div class="contact-name" id="contactName">Megan Ellis</div>
+<div class="contact-status">Active now</div>
+</div>
+
+<div class="header-actions">
+
+<button aria-label="Voice call">
+<svg viewBox="0 0 24 24">
+<path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24c1.12.37 2.33.56 3.58.56.55 0 1 .45 1 1V20c0 .55-.45 1-1 1C10.61 21 3 13.39 3 4c0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.19 2.46.56 3.58a1 1 0 01-.25 1.01l-2.19 2.2z"/>
+</svg>
+</button>
+
+<button aria-label="Video call">
+<svg viewBox="0 0 24 24">
+<path d="M17 10.5V7c0-1.1-.9-2-2-2H4C2.9 5 2 5.9 2 7v10c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2v-3.5l5 5v-13l-5 5z"/>
+</svg>
+</button>
+
+</div>
+
+</header>
+
+<main class="thread" id="thread">
+
+<div class="date-divider">TODAY 10:24 AM</div>
+
+<div class="message-row incoming">
+<img class="small-avatar"
+src="https://images.unsplash.com/photo-1517841905240-472988babdf9?w=100"
+alt="">
+<div class="bubble">Hey! How are you doing today? 😊</div>
+</div>
+
+<div class="message-row outgoing">
+<div class="bubble">I'm doing great. How about you?</div>
+</div>
+
+<div class="message-row incoming">
+<img class="small-avatar"
+src="https://images.unsplash.com/photo-1517841905240-472988babdf9?w=100"
+alt="">
+<div class="bubble">I'm good too! Just relaxing at home.</div>
+</div>
+
+<div class="message-row outgoing">
+<div class="bubble">That sounds nice. What are you up to?</div>
+</div>
+
+<div class="message-row incoming">
+<img class="small-avatar"
+src="https://images.unsplash.com/photo-1517841905240-472988babdf9?w=100"
+alt="">
+<div class="bubble">Just watching a movie. 😂</div>
+</div>
+
+<div class="message-time">10:38 AM</div>
+
+<div class="message-row outgoing">
+<div class="bubble">Haha, enjoy your movie!</div>
+</div>
+
+<div class="message-row incoming">
+<img class="small-avatar"
+src="https://images.unsplash.com/photo-1517841905240-472988babdf9?w=100"
+alt="">
+<div class="bubble">Thank you ❤️</div>
+</div>
+
+<div class="message-row outgoing">
+<div class="bubble">Okay but you're still coming Saturday right?</div>
+</div>
+
+<div class="seen">Seen</div>
+
+</main>
+
+<form class="composer" id="messageForm">
+
+<button type="button" class="composer-icon" id="attachmentBtn" aria-label="Attach photo">＋</button>
+
+<input type="file" id="photoInput" accept="image/*" hidden>
+
+<div class="input-wrap">
+<input
+type="text"
+id="messageInput"
+placeholder="Aa"
+autocomplete="off"
+>
+<button type="button" class="emoji" id="emojiBtn">☺</button>
+</div>
+
+<button class="send" id="sendBtn" type="submit" aria-label="Send message">➤</button>
+
+</form>
+
+</div>
+
+<script>
+const params=new URLSearchParams(window.location.search);
+const person=params.get("person");
+
+const contacts={
+"Megan Ellis":{
+avatar:"https://images.unsplash.com/photo-1517841905240-472988babdf9?w=150"
+},
+"Travis Boyd":{
+avatar:"https://images.unsplash.com/photo-1500649763100-7c4a6e2c2c77?w=150"
+},
+"Amanda Reyes":{
+avatar:"https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150"
+},
+"Chris Whitaker":{
+avatar:"https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=150"
+},
+"Danielle Ross":{
+avatar:"https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=150"
+},
+"Omar Haddad":{
+avatar:"https://images.unsplash.com/photo-1504593811423-6dd665756598?w=150"
+},
+"Lauren Pierce":{
+avatar:"https://images.unsplash.com/photo-1512316609839-ce289d3eba0a?w=150"
+}
+};
+
+const contact=contacts[person]||contacts["Megan Ellis"];
+
+document.getElementById("contactName").textContent=person||"Megan Ellis";
+document.getElementById("contactAvatar").src=contact.avatar;
+
+document.querySelectorAll(".small-avatar").forEach(img=>{
+img.src=contact.avatar;
+});
+
+const thread=document.getElementById("thread");
+const input=document.getElementById("messageInput");
+
+function scrollBottom(){
+thread.scrollTop=thread.scrollHeight;
+}
+
+function sendTextMessage(text){
+const row=document.createElement("div");
+row.className="message-row outgoing";
+
+const bubble=document.createElement("div");
+bubble.className="bubble";
+bubble.textContent=text;
+
+row.appendChild(bubble);
+thread.appendChild(row);
+scrollBottom();
+}
+
+document.getElementById("messageForm").addEventListener("submit",event=>{
+event.preventDefault();
+
+const text=input.value.trim();
+if(!text)return;
+
+sendTextMessage(text);
+input.value="";
+});
+
+document.getElementById("attachmentBtn").addEventListener("click",()=>{
+document.getElementById("photoInput").click();
+});
+
+document.getElementById("photoInput").addEventListener("change",event=>{
+const file=event.target.files[0];
+if(!file)return;
+if(!file.type.startsWith("image/"))return;
+
+const url=URL.createObjectURL(file);
+
+const row=document.createElement("div");
+row.className="message-row outgoing";
+
+const imageWrap=document.createElement("div");
+imageWrap.className="image-message";
+
+const image=document.createElement("img");
+image.src=url;
+image.alt="Photo attachment";
+
+imageWrap.appendChild(image);
+row.appendChild(imageWrap);
+thread.appendChild(row);
+
+scrollBottom();
+event.target.value="";
+});
+
+document.getElementById("emojiBtn").addEventListener("click",()=>{
+input.value+="😊";
+input.focus();
+});
+
+scrollBottom();
+</script>
+
+</body>
+</html>
